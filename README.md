@@ -1,58 +1,116 @@
----
-title: Managing organization settings
-intro: Organization owners can change several settings, including the names of repositories that belong to the organization and Owners team membership. In addition, organization owners can delete the organization and all of its repositories.
-redirect_from:
-  - /articles/managing-organization-settings
-  - /github/setting-up-and-managing-organizations-and-teams/managing-organization-settings
-  - /organizations/managing-organization-settings/disabling-insights-for-projects-in-your-organization
-versions:
-  fpt: '*'
-  ghes: '*'
-  ghec: '*'
-children:
-  - /organization-and-enterprise-account-limits
-  - /verifying-or-approving-a-domain-for-your-organization
-  - /renaming-an-organization
-  - /transferring-organization-ownership
-  - /governing-how-people-use-repositories-in-your-organization
-  - /restricting-repository-creation-in-your-organization
-  - /setting-permissions-for-deleting-or-transferring-repositories
-  - /restricting-repository-visibility-changes-in-your-organization
-  - /managing-the-forking-policy-for-your-organization
-  - /managing-pull-request-reviews-in-your-organization
-  - /disabling-or-limiting-github-actions-for-your-organization
-  - /about-networking-for-hosted-compute-products-in-your-organization
-  - /about-azure-private-networking-for-github-hosted-runners-in-your-organization
-  - /configuring-private-networking-for-github-hosted-runners-in-your-organization
-  - /troubleshooting-azure-private-network-configurations-for-github-hosted-runners-in-your-organization
-  - /configuring-the-retention-period-for-github-actions-artifacts-and-logs-in-your-organization
-  - /setting-permissions-for-adding-outside-collaborators
-  - /allowing-people-to-delete-issues-in-your-organization
-  - /allowing-repository-admins-to-rename-branches-with-organization-rulesets
-  - /enabling-or-disabling-github-discussions-for-an-organization
-  - /managing-discussion-creation-for-repositories-in-your-organization
-  - /managing-the-commit-signoff-policy-for-your-organization
-  - /restricting-deploy-keys-in-your-organization
-  - /setting-team-creation-permissions-in-your-organization
-  - /creating-an-announcement-banner-for-your-organization
-  - /managing-scheduled-reminders-for-your-organization
-  - /managing-the-default-branch-name-for-repositories-in-your-organization
-  - /managing-default-labels-for-repositories-in-your-organization
-  - /changing-the-visibility-of-your-organizations-dependency-insights
-  - /managing-the-display-of-member-names-in-your-organization
-  - /managing-updates-from-accounts-your-organization-sponsors
-  - /managing-the-publication-of-github-pages-sites-for-your-organization
-  - /managing-commit-comments-for-your-organization
-  - /archiving-an-organization
-  - /deleting-an-organization-account
-  - /converting-an-organization-into-a-user
-  - /upgrading-to-the-github-customer-agreement
-  - /disabling-project-boards-in-your-organization
-  - /managing-base-permissions-for-projects
-  - /allowing-project-visibility-changes-in-your-organization
-  - /creating-rulesets-for-repositories-in-your-organization
-  - /managing-rulesets-for-repositories-in-your-organization
-  - /managing-custom-properties-for-repositories-in-your-organization
-  - /sync-external-custom-properties
-shortTitle: Manage organization settings
----
+ # OCodeJS CLI Hub
+
+Canonical repository: https://github.com/OCodejs/cli-hub
+
+Danh mục tuyển chọn các công cụ terminal/TUI cho developer và AI agents. Website tĩnh được host bằng GitHub Pages; dữ liệu danh mục nằm trong `tools.json`.
+
+## Danh mục hiện tại
+
+Mỗi mục có mô tả, ngôn ngữ, nhóm, lệnh cài đặt và liên kết tới repository upstream đã xác minh. Lệnh dùng Homebrew cần cài Homebrew trước; các công cụ AI có thể có yêu cầu runtime riêng theo tài liệu upstream.
+
+## Workspace trên trình duyệt
+
+CLI Hub có 51 trang điều hướng. Các chức năng Workspace hiện đã hoạt động ở mức local-first:
+
+- **Dashboard**: tổng hợp số project, công cụ và favorites; hiển thị hoạt động gần đây.
+- **Projects / New Project**: tạo, xem và xóa project metadata trong trình duyệt.
+- **Environments**: hiển thị trạng thái các runtime và tích hợp đã cấu hình.
+- **Activity & Logs**: ghi nhận thao tác project trong browser-local activity log.
+
+Prompt của Agents, project metadata và activity được lưu bằng `localStorage` trên thiết bị/trình duyệt hiện tại. Dữ liệu không tự đồng bộ giữa thiết bị, không phải server audit log và có thể mất khi người dùng xóa dữ liệu trình duyệt. Tạo project hiện chỉ lưu metadata; chưa sinh source code, chạy terminal, kết nối database, cấp credentials hoặc deploy ứng dụng.
+
+## Cấu trúc
+
+- `index.html`: giao diện responsive, tìm kiếm, lọc, xem chi tiết và gửi đề xuất.
+- `tools.json`: registry JSON.
+- `scripts/validate.mjs`: kiểm tra schema, ID, URL HTTPS và lệnh cài đặt.
+- `tests/catalog.test.mjs`: unit tests dùng Node.js built-in test runner.
+- `.github/workflows/validate.yml`: CI trên Pull Request và push vào `main`.
+- `.github/workflows/static.yml`: GitHub Pages deployment workflow.
+
+## Yêu cầu
+
+- Node.js 20+
+- npm đi kèm Node.js
+- Homebrew chỉ cần thiết nếu dùng các lệnh `brew install` trong danh mục.
+
+## Chạy local
+
+```bash
+npm run validate
+npm test
+npx serve .
+```
+
+Mở URL local do `serve` cung cấp. Không mở HTML bằng `file://`, vì trình duyệt sẽ chặn fetch `tools.json`.
+
+## Thêm công cụ
+
+1. Mở **+ Gửi công cụ** trên website hoặc tạo Issue theo mẫu **Tool submission**.
+2. Maintainer xác minh tên, mô tả, lệnh cài đặt và repository upstream.
+3. Thêm entry vào `tools.json` bằng Pull Request.
+4. CI phải xanh trước khi merge.
+5. Việc thêm công cụ không tự chạy lệnh cài đặt và không thực thi mã từ repository upstream.
+
+## Schema
+
+```json
+{
+  "id": "my-tool",
+  "name": "my-tool",
+  "description": "Mô tả ngắn.",
+  "language": "Rust",
+  "category": "Git",
+  "install": "cargo install my-tool",
+  "repo": "https://github.com/owner/my-tool"
+}
+```
+
+Các trường `id`, `name`, `description`, `language`, `category` và `install` bắt buộc. `repo` bắt buộc và phải là URL HTTPS hợp lệ. Mọi entry đều cần upstream source để người dùng tự kiểm tra.
+
+## GitHub Pages
+
+Repository đã bật Pages. Kiểm tra **Settings → Pages → Build and deployment** để xác nhận nguồn là **GitHub Actions**. Pull Request chỉ chạy CI; deploy workflow chỉ chạy trên push vào `main` hoặc thao tác thủ công.
+
+
+## Community library discovery
+
+Home giới thiệu các thư viện frontend/backend tiêu biểu với logo thương hiệu lấy từ [Simple Icons](https://simpleicons.org) CDN, website chính thức, GitHub upstream và npm package page. Banner GIF là nội dung minh họa từ Giphy.
+
+Khu vực **Community / Popular Libraries** gọi npm Downloads API cho từng package và sắp xếp các package đã nhận được dữ liệu theo lượt tải của 30 ngày gần nhất. Đây là bảng xếp hạng tương đối trong danh sách thư viện tuyển chọn của OCode.js, không đại diện cho toàn bộ hệ sinh thái npm. Khi npm API không phản hồi, giao diện đánh dấu dữ liệu không khả dụng thay vì tự tạo số liệu.
+
+- npm downloads API: https://github.com/npm/registry/blob/main/docs/download-counts.md
+- Simple Icons CDN: https://github.com/simple-icons/simple-icons#cdn-usage
+
+
+## Expanded navigation
+
+The CLI Hub navigation contains 51 unique page routes across 11 groups: Workspace, Development, AI Agents, Tools, Developer Hub, System, Project Management, Code Quality, Testing & QA, Deploy & Infrastructure, and Community & Resources. The mobile hamburger drawer includes a searchable navigation field and a vertically scrollable page list. Newly added routes are UI foundations; external integrations, real builds, terminal execution, deployment and monitoring require their respective backends and are not represented as active services.
+
+
+## Brand assets and iconography
+
+Community library cards load their brand marks from Simple Icons using the corresponding brand color hex values. Navigation and CLI tool cards use the Lucide icon set, initialized after the deferred CDN script loads and refreshed after route rendering. The animated Home banner keeps its source GIF and uses full saturation with a subtle color overlay. Brand assets are loaded from external CDNs and require network access in the browser.
+
+
+## Marketplace hub
+
+The **Marketplace** page links to the official Visual Studio Code Marketplace, GitHub Marketplace, and Google Cloud Marketplace. Each provider card includes a direct catalog link and official documentation. These are outbound discovery links only; extension installation, account authorization, purchasing, and synchronization are not implemented until provider APIs and credentials are configured. Marketplace is also available from Home quick access.
+
+
+## GitHub Authentication
+
+The CLI Hub provides two GitHub account entry points: the account dialog in `index.html` and the standalone full-page experience in `ocodejs-auth.html`. Both support GitHub OAuth, Personal Access Token (PAT) connection, session status, logout and credential disconnect. The UI does not offer fake Google or email/password login flows.
+
+Authentication is implemented by the Cloudflare Pages Function in `functions/[[path]].js`, which routes same-origin `/health`, `/auth/*` and `/api/*` requests to the shared module in `auth-worker/src/index.js`. Same-origin cookies keep the session first-party in mobile Safari. The Pages deployment requires a D1 binding named `DB`, plus encrypted `SESSION_SECRET` and `TOKEN_ENCRYPTION_KEY` values. GitHub OAuth additionally requires a dedicated GitHub OAuth App with the exact callback URL `https://<pages-host>/auth/github/callback` and the `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` secrets. The OAuth callback returns to `/ocodejs-auth.html` by default.
+
+GitHub Pages is static hosting and does not execute Cloudflare Pages Functions. The account page can be viewed there, but authentication endpoints are unavailable until the same source is deployed to Cloudflare Pages with the required bindings and secrets. PAT credentials are sent only over HTTPS, encrypted at rest with AES-GCM, and never stored in browser localStorage. Session/CSRF identifiers use HMAC-SHA256, cookies are Secure and HttpOnly, OAuth state is single-use, and auth endpoints are rate-limited.
+
+The Express/PostgreSQL implementation in `auth-server/` is retained as an optional self-hosted alternative. Never commit OAuth secrets, session keys, encryption keys or PATs to source control.
+
+
+## Public URL and hosting fallback
+
+The canonical fallback URL for this repository is **https://ocodejs.co/cli-hub/**, served by GitHub Pages. The deployment workflow runs after updates to `main`; its latest deployment completed successfully.
+
+The custom domain previously recorded in this repository conflicted with the OCodeJS domain allocation. This repository therefore does not claim or configure a custom domain. DNS records and other OCodeJS services remain untouched. Vercel is optional and is not required for the static CLI Hub site.
