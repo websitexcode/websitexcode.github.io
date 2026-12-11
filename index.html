@@ -11,11 +11,248 @@
     <meta name="robots" content="index, follow, nosnippet">
     <meta name="googlebot" content="index, follow, nosnippet">
     <meta name="google-site-verification" content="fo0fTRXeLKu5coFH6yQuyGAVq2sIlj6V7v2q88iAtoM" />
-    <link rel="manifest" href="/manifest.json">
-    <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
-    <link href="/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" rel="stylesheet"/>
-    <link href="/static/css/global-01.css" rel="stylesheet"/>
     <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            min-width: 320px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-width: 320px;
+            margin: 0;
+        }
+
+        a {
+            color: #ff8294;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        .container {
+            width: 100%;
+            margin-right: auto;
+            margin-left: auto;
+            padding-right: 15px;
+            padding-left: 15px;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-right: -15px;
+            margin-left: -15px;
+        }
+
+        [class*="col-"] {
+            position: relative;
+            min-height: 1px;
+            padding-right: 15px;
+            padding-left: 15px;
+        }
+
+        .col-xs-6 {
+            width: 50%;
+        }
+
+        .col-xs-12 {
+            width: 100%;
+        }
+
+        .navbar {
+            min-height: 50px;
+            margin-bottom: 20px;
+            border: 1px solid transparent;
+        }
+
+        .navbar > .container {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .navbar-header {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .navbar-brand {
+            display: block;
+            padding: 15px;
+            color: #fff;
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 20px;
+            text-decoration: none;
+        }
+
+        .navbar-collapse {
+            display: flex;
+            flex: 1;
+            align-items: center;
+            justify-content: space-between;
+            min-width: 0;
+        }
+
+        .navbar-nav {
+            display: flex;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .navbar-nav > li > a {
+            display: block;
+            padding: 15px 10px;
+            text-decoration: none;
+        }
+
+        .navbar-toggle {
+            display: none;
+            padding: 9px 10px;
+            background: transparent;
+            border: 1px solid #454c59;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .icon-bar {
+            display: block;
+            width: 22px;
+            height: 2px;
+            margin: 4px 0;
+            background: #d7dce7;
+            border-radius: 2px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            clip-path: inset(50%);
+        }
+
+        .navbar-form,
+        .form-group,
+        .input-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-form {
+            margin: 8px 0;
+        }
+
+        .input-group {
+            width: 100%;
+        }
+
+        .form-control {
+            min-width: 0;
+            height: 36px;
+            padding: 7px 10px;
+            color: var(--text-main);
+            background: #0e1118;
+            border: 1px solid #303848;
+            border-radius: 6px 0 0 6px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 12px;
+            color: #fff;
+            font-size: 14px;
+            line-height: 1.3;
+            text-align: center;
+            text-decoration: none;
+            vertical-align: middle;
+            background: #303848;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .input-group-btn .btn {
+            height: 36px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .btn-default {
+            color: #d7dce7;
+            background: #191e29;
+            border-color: #303848;
+        }
+
+        .btn-danger {
+            background: #d7475c;
+        }
+
+        .btn-warning {
+            color: #211a0d;
+            background: #f0b74b;
+        }
+
+        .alert {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid transparent;
+            border-radius: 6px;
+        }
+
+        .alert-info {
+            color: #c9e8ff;
+            background: #17364b;
+            border-color: #245473;
+        }
+
+        .alert-success {
+            color: #d5f5df;
+            background: #193b2b;
+            border-color: #286344;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                width: 750px;
+            }
+
+            .col-md-6 {
+                width: 50%;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .container {
+                width: 970px;
+            }
+
+            .col-md-3 {
+                width: 25%;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .container {
+                width: 1170px;
+            }
+        }
+
         :root {
             color-scheme: dark;
             --page-bg: #0b0d12;
@@ -50,11 +287,6 @@
             background: #202633;
         }
 
-        .navbar-brand img {
-            max-height: 34px;
-            width: auto;
-        }
-
         #container {
             padding-top: 12px;
             padding-bottom: 36px;
@@ -87,6 +319,9 @@
         }
 
         .hot_search .btn {
+            display: inline-flex;
+            align-items: center;
+            max-width: 100%;
             margin: 0;
             color: #d7dce7;
             background: #191e29;
@@ -244,10 +479,53 @@
             line-height: 1.8;
         }
 
-        @media (max-width: 767px) {
+        @media (max-width: 991px) {
+            .navbar > .container {
+                display: block;
+            }
+
+            .navbar-header {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .navbar-toggle {
+                display: block;
+                margin-right: 15px;
+            }
+
+            .navbar-collapse {
+                display: none;
+                width: 100%;
+                padding: 8px 0 14px;
+                border-top: 1px solid #252b37;
+            }
+
+            .navbar-collapse.is-open {
+                display: block;
+            }
+
+            .navbar-nav {
+                flex-direction: column;
+            }
+
+            .navbar-nav > li > a {
+                padding: 10px 15px;
+            }
+
+            .navbar-form,
+            .form-group,
+            .input-group {
+                width: 100%;
+            }
+
+            .navbar-form {
+                padding: 0 15px;
+            }
+
             #container {
-                padding-right: 10px;
-                padding-left: 10px;
+                padding-right: 15px;
+                padding-left: 15px;
             }
 
             #container > .row:first-child .col-xs-12 {
@@ -308,17 +586,15 @@
       gtag('js', new Date());
       gtag('config', 'G-ECF2QFGQ9G');
     </script>
-    <link rel="preload" as="script" href="/npm/jquery@3.7.1/dist/jquery.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
-        crossorigin="anonymous" />
-    <link rel="preload" as="script" href="/npm/video.js@8.22.0/dist/video.min.js"/>
-    <link rel="preload" as="script" href="/static/js/fastest_cdn.js?10"/>
     </head>
     <body>
         <nav class="navbar navbar-inverse nofollow" role="navigation">
             <div class="container">
                 <div class="navbar-header">
-                     <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1"> <span class="sr-only">切换导航</span><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button> 
-                     <a rel="nofollow" class="navbar-brand" href="/"><img src="static/img/logo.png" alt="好色™ Tv"/></a>
+                     <a rel="nofollow" class="navbar-brand" href="/">好色™ Tv</a>
+                     <button type="button" class="navbar-toggle" aria-expanded="false" aria-controls="bs-example-navbar-collapse-1" aria-label="切换导航">
+                         <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+                     </button>
                 </div>
                 <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
                     <ul class="nav navbar-nav">
@@ -1193,9 +1469,20 @@
             </div>
         </div>
     </footer>
-    <script defer src="/npm/jquery@3.7.1/dist/jquery.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
-        crossorigin="anonymous"></script>
-    <script defer src="/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" 
-        crossorigin="anonymous"></script>
+    <script>
+        (function () {
+            var toggle = document.querySelector(".navbar-toggle");
+            var menu = document.getElementById("bs-example-navbar-collapse-1");
+
+            if (!toggle || !menu) {
+                return;
+            }
+
+            toggle.addEventListener("click", function () {
+                var isOpen = menu.classList.toggle("is-open");
+                toggle.setAttribute("aria-expanded", String(isOpen));
+            });
+        }());
+    </script>
 </body>
 </html>
